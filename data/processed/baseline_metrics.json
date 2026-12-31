@@ -1,0 +1,37 @@
+{
+  "rule_based": {
+    "precision": 0.6698412698412698,
+    "recall": 0.7778801843317973,
+    "f1": 0.7198294243070362,
+    "roc_auc": 0.7827817343946376,
+    "n_test": 3450,
+    "positive_rate_test": 0.3144927536231884
+  },
+  "logistic_regression": {
+    "precision": 0.6192098092643051,
+    "recall": 0.8377880184331797,
+    "f1": 0.7121034077555817,
+    "roc_auc": 0.8705355559669138,
+    "n_train": 13750,
+    "n_test": 3450,
+    "positive_rate_test": 0.3144927536231884
+  },
+  "feature_columns": [
+    "units_sold_lag_1",
+    "units_sold_lag_7",
+    "units_sold_lag_14",
+    "units_sold_roll_mean_7",
+    "units_sold_roll_mean_14",
+    "units_sold_roll_mean_28",
+    "day_of_week",
+    "is_payday",
+    "is_promo",
+    "is_holiday",
+    "days_of_cover",
+    "lead_time_days",
+    "on_hand",
+    "price"
+  ],
+  "rule": "days_of_cover < lead_time_days + buffer",
+  "rule_buffer_days": 2.0
+}
